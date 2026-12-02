@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -187,7 +188,7 @@ BarWidget {
     height: Math.round(root.vertical ? content.implicitWidth + Style.space(8) : root.barSize * 0.68)
     width: root.vertical ? Math.round(root.barSize * 0.68) : content.implicitWidth + Style.space(16)
     radius: Math.min(width, height) / 2
-    color: root.bar ? root.bar.urgent : Color.urgent
+    color: root.bar ? root.bar.urgent : Commons.Color.urgent
 
     Row {
       id: content
@@ -197,7 +198,7 @@ BarWidget {
 
       Text {
         text: Model.icon(root.shownSessions)
-        color: root.bar ? root.bar.background : Color.background
+        color: root.bar ? root.bar.background : Commons.Color.background
         font.family: root.bar ? root.bar.fontFamily : Style.font.family
         font.pixelSize: Style.font.body
         renderType: Text.NativeRendering
@@ -207,7 +208,7 @@ BarWidget {
       Text {
         visible: root.showLabel && !root.vertical
         text: Model.label(root.shownSessions)
-        color: root.bar ? root.bar.background : Color.background
+        color: root.bar ? root.bar.background : Commons.Color.background
         font.family: root.bar ? root.bar.fontFamily : Style.font.family
         font.pixelSize: Style.font.caption
         font.bold: true
