@@ -154,8 +154,24 @@ BarWidget {
 
   Process { id: focusProc }
 
+  // Each monitor hosts a widget, but the debug target is shared.
+  readonly property bool ownsDebugTarget: bar && typeof bar.moduleWidgets === "function"
+    ? bar.moduleWidgets(moduleName)[0] === root
+    : true
+
+  function syncDebugHandler() { debugHandler.enabled = ownsDebugTarget }
+  onOwnsDebugTargetChanged: {
+    if (ownsDebugTarget) Qt.callLater(syncDebugHandler)
+    else debugHandler.enabled = false
+  }
+
   IpcHandler {
+    id: debugHandler
     target: "io.github.alkin.screenshare"
+    enabled: false
+
+    // Let the previous owner unregister before enabling its replacement.
+    Component.onCompleted: Qt.callLater(root.syncDebugHandler)
 
     function debug(): string {
       var groups = Pipewire.linkGroups ? Pipewire.linkGroups.values : []
